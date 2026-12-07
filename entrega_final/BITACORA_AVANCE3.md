@@ -45,3 +45,14 @@ La captura del grupo registra cuatro personas para cinco roles, con Diego Lema e
 Para activar la terminal de la captura en una corrida nueva, use un directorio nuevo, mantenga el mismo ROS_DOMAIN_ID para ambos procesos y haga que el lanzamiento escriba el registro rondas.jsonl dentro de ese directorio.
 
     python resultados/avance3/evidencias/revision2/monitor_telemetria.py resultados/reproduccion/mi_corrida
+
+
+## Revisión 3 del video y cotejo con el informe
+
+1. Se grabó en una terminal lateral la escritura y ejecución de python scripts/final/evaluar_modelo.py --conjunto val. La salida del modelo guardado confirmó 54/55, 98,18 % de exactitud y pérdida de 0,09864.
+2. El comando de lanzamiento de ROS 2 se ve completo en la terminal. La misma toma captura el arranque de Gazebo y las tres rondas a velocidad nominal. Los 15 diagnósticos están correlacionados por identificador de visita y los primeros destinos fueron E3, E2 y E5.
+3. La misión tuvo 15 acoples, cero reintentos y máximos de 9,11 mm y 3,88°. La desviación lateral máxima fue 11,78 mm, el acople medio 9,02 s simulados y el lanzamiento completo 394,59 s de pared. El informe y el video usan esas mediciones.
+4. Se conservaron las marcas de las 22 intervenciones del guion. La página final indica las marcas de los eventos en la nueva toma. El cierre contiene las tres rutas completas y sus errores máximos.
+5. El MP4 dura 479,45 s en 1920 × 1080. La auditoría comparó sus fotogramas con las dos grabaciones. El máster local conserva silencio para montar las voces del grupo.
+
+Las pruebas de la revisión 3 quedan en [evidencias/revision3](../resultados/avance3/evidencias/revision3).

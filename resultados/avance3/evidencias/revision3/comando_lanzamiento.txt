@@ -1,0 +1,1 @@
+ros2 launch agv_avance3 avance3.launch.py gui:=true video:=false registro:=rondas.jsonl

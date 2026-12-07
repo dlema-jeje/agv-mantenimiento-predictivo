@@ -1,4 +1,4 @@
-# Cotejo de la revisión 2 con las rúbricas del Proyecto 4
+# Cotejo de la revisión 3 con las rúbricas del Proyecto 4
 
 ## Informe técnico
 
@@ -19,9 +19,9 @@ La asignación del grupo identifica cuatro personas para cinco roles. Diego Lema
 | Criterio de la hoja P4 AGV | Evidencia |
 | --- | --- |
 | Diseño, 24 puntos | 0:14–0:37. Resumen real del modelo guardado, parámetros, justificación de la MLP y grafo de la arquitectura ROS 2. |
-| Entrenamiento y validación, 24 puntos | 0:37–1:00. Curvas de ambas arquitecturas y ejecución en terminal de la evaluación de validación con el modelo guardado. |
-| Evaluación e integración, 32 puntos | Desde 1:00. Matriz 4 × 4, corrida nominal continua de 1:09 a 7:49 y tabla final de metas, acople, diagnóstico y primeros destinos. La terminal recibe odometría, rangos, diagnóstico y plan mientras se mueve el AGV. |
+| Entrenamiento y validación, 24 puntos | 0:37–1:00. Curvas de las dos arquitecturas con diagnóstico escrito. Desde 0:49, escritura y ejecución del comando en terminal. La salida de validación se ve en 0:55,27 y confirma 54/55 y 98,18 %. |
+| Evaluación e integración, 32 puntos | Desde 1:00. Matriz 4 × 4 y terminal con el comando de ROS 2, ejecutado en 1:06,76. La toma continua incluye la apertura de Gazebo y las tres rondas hasta 7:40,30. La terminal muestra odometría, rangos, diagnóstico y ruta en vivo. El cierre muestra el orden de las visitas y los acoples por ronda junto con las metas. |
 | Narración y participación, 10 puntos | El guion asigna un parlamento sobre su aporte a cada uno de los cuatro integrantes y los relaciona con eventos de la simulación. Las voces del grupo se montan sobre el máster. |
 | Requisitos técnicos, 10 puntos | 1920 × 1080, MP4 H.264, 479,45 s. Tres rondas a ritmo nominal y sin cortes internos. Al entregar, corresponde añadir el audio y comprobar el enlace de YouTube o Drive. |
 
-La [bitácora](BITACORA_AVANCE3.md) identifica los registros de prueba. Los tiempos exactos de la revisión 2 quedan en [cronologia_video.json](../resultados/avance3/evidencias/revision2/cronologia_video.json).
+La [bitácora](BITACORA_AVANCE3.md) identifica los registros de prueba. Los tiempos exactos de la revisión 3 quedan en [cronologia_video.json](../resultados/avance3/evidencias/revision3/cronologia_video.json).

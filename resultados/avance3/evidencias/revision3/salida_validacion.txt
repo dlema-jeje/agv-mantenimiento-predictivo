@@ -1,0 +1,12 @@
+
+Validación  54/55  |  Exactitud 98.18 %  |  Pérdida 0.09864
+Clase           Precisión  Recall  Soporte
+normal             1.000   0.857        7
+inner_race         1.000   1.000       16
+outer_race         1.000   1.000       16
+ball               0.941   1.000       16
+Matriz (filas: real; columnas: predicción)
+   6    0    0    1
+   0   16    0    0
+   0    0   16    0
+   0    0    0   16

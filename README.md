@@ -6,7 +6,7 @@ industriales de bombeo.
 
 ## Avance 3 — Simulación integrada del Grupo 4
 
-La etiqueta **avance3-r2** identifica el informe IEEE revisado y las evidencias con telemetría de ROS 2. El AGV completó tres rondas en Gazebo, con 15 acoples y cero reintentos. El primer destino fue E3, E2 y E5, respectivamente.
+La etiqueta **avance3-r3** identifica el informe IEEE revisado y la evidencia de la validación y de la corrida con telemetría ROS 2. El AGV completó tres rondas en Gazebo, con 15 acoples y cero reintentos. El primer destino fue E3, E2 y E5, respectivamente.
 
 - [Informe IEEE](resultados/MEC451_P4_Grupo4_Avance3.pdf)
 - [Evidencias y bitácora](entrega_final/BITACORA_AVANCE3.md)

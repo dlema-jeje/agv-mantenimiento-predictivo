@@ -1,0 +1,110 @@
+{
+  "val": {
+    "ventanas": 55,
+    "aciertos": 54,
+    "exactitud": 0.9818181818181818,
+    "perdida": 0.09864088147878647,
+    "matriz": [
+      [
+        6,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        16,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        16,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        16
+      ]
+    ],
+    "clases": {
+      "normal": {
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "soporte": 7
+      },
+      "inner_race": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "soporte": 16
+      },
+      "outer_race": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "soporte": 16
+      },
+      "ball": {
+        "precision": 0.9411764705882353,
+        "recall": 1.0,
+        "soporte": 16
+      }
+    }
+  },
+  "test": {
+    "ventanas": 55,
+    "aciertos": 55,
+    "exactitud": 1.0,
+    "perdida": 0.0422830693423748,
+    "matriz": [
+      [
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        16,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        16,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        16
+      ]
+    ],
+    "clases": {
+      "normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "soporte": 7
+      },
+      "inner_race": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "soporte": 16
+      },
+      "outer_race": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "soporte": 16
+      },
+      "ball": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "soporte": 16
+      }
+    }
+  }
+}

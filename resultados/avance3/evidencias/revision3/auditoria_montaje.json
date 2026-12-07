@@ -1,0 +1,20 @@
+{
+  "duracion_s": 479.45,
+  "resolucion": [
+    1920,
+    1080
+  ],
+  "fps": 20,
+  "decodificacion_completa": true,
+  "marcas_guion_conservadas": true,
+  "toma_gazebo": {
+    "fotogramas": 7923,
+    "diferencia_max_niveles_de_gris": 0.2358
+  },
+  "toma_validacion": {
+    "fotogramas": 220,
+    "diferencia_max_niveles_de_gris": 0.0993
+  },
+  "pista_silenciosa": true,
+  "sha256": "91f405ce514ba99d72d7b308e5bb6bfbee537b0a47f31ae4cc03da75cb6760c4"
+}

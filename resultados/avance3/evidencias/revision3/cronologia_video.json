@@ -1,0 +1,280 @@
+{
+  "duracion": 479.45,
+  "mision": {
+    "inicio": 64.15,
+    "fin": 460.3,
+    "duracion": 396.15,
+    "inicio_bloque": 60.0,
+    "espera_inicial": 4.15,
+    "pausa_posterior": 9.15
+  },
+  "hitos": {
+    "ronda_1": 69.76,
+    "primer_acople": 91.04,
+    "e2_pista_interna": 169.92,
+    "ronda_2": 203.45,
+    "e2_normal": 228.18,
+    "e5_bola": 343.35,
+    "ronda_3": 346.89,
+    "e5_pista_externa": 355.58,
+    "ultimo_acople": 456.15,
+    "escritura_lanzamiento": 64.77,
+    "ejecucion_lanzamiento": 66.76,
+    "monitor_vivo": 69.98,
+    "escritura_validacion": 49.56,
+    "ejecucion_validacion": 50.59,
+    "resultado_validacion": 55.27
+  },
+  "resultados": {
+    "rondas": 3,
+    "visitas": 15,
+    "primeras": [
+      "E3",
+      "E2",
+      "E5"
+    ],
+    "max_ed_m": 0.0091052581831053,
+    "max_et_deg": 3.8811219480220887,
+    "max_lateral_m": 0.011779598178556894,
+    "acople_promedio_s": 9.021333333333333,
+    "reintentos": 0,
+    "lanzamiento_pared_s": 394.58838510513306,
+    "video_intervalo_fuente_s": [
+      0,
+      396.15
+    ],
+    "aceleracion": 1
+  },
+  "detalle_rondas": [
+    {
+      "ronda": 1,
+      "ruta": [
+        "E3",
+        "E4",
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "acoples": 5,
+      "max_ed_mm": 9.105258183105299,
+      "max_et_deg": 3.8811219480220887
+    },
+    {
+      "ronda": 2,
+      "ruta": [
+        "E2",
+        "E3",
+        "E4",
+        "E1",
+        "E5"
+      ],
+      "acoples": 5,
+      "max_ed_mm": 8.976342625641841,
+      "max_et_deg": 2.132222123787947
+    },
+    {
+      "ronda": 3,
+      "ruta": [
+        "E5",
+        "E4",
+        "E3",
+        "E1",
+        "E2"
+      ],
+      "acoples": 5,
+      "max_ed_mm": 7.9671120626789715,
+      "max_et_deg": 2.995495287614689
+    }
+  ],
+  "telemetria": {
+    "muestras_odom": 749,
+    "pares_rango": 452,
+    "diagnosticos_con_id": 15,
+    "primeras_rutas_recibidas": {
+      "1": "E3",
+      "2": "E2",
+      "3": "E5"
+    },
+    "intervalo_mediano_s": 0.476
+  },
+  "cotejo_guion": [
+    {
+      "intervencion": "plan",
+      "guion_inicio": "1:10",
+      "evento": 69.76
+    },
+    {
+      "intervencion": "acople",
+      "guion_inicio": "1:32",
+      "evento": 91.04
+    },
+    {
+      "intervencion": "interna",
+      "guion_inicio": "2:51",
+      "evento": 169.92
+    },
+    {
+      "intervencion": "replan_e2",
+      "guion_inicio": "3:25",
+      "evento": 203.45
+    },
+    {
+      "intervencion": "retro",
+      "guion_inicio": "3:51",
+      "evento": 228.18
+    },
+    {
+      "intervencion": "replan_e5",
+      "guion_inicio": "5:50",
+      "evento": 343.35
+    },
+    {
+      "intervencion": "externa",
+      "guion_inicio": "6:09",
+      "evento": 355.58
+    }
+  ],
+  "fases": [
+    {
+      "id": "portada",
+      "rol": "diego1",
+      "inicio": 0.0,
+      "fin": 14.0,
+      "fase": "Presentación"
+    },
+    {
+      "id": "arquitectura",
+      "rol": "scarleth",
+      "inicio": 14.0,
+      "fin": 27.0,
+      "fase": "Fase 1"
+    },
+    {
+      "id": "grafo",
+      "rol": "diego1",
+      "inicio": 27.0,
+      "fin": 37.0,
+      "fase": "Fase 1"
+    },
+    {
+      "id": "curvas",
+      "rol": "scarleth",
+      "inicio": 37.0,
+      "fin": 49.0,
+      "fase": "Fase 2"
+    },
+    {
+      "id": "validacion",
+      "rol": "scarleth",
+      "inicio": 49.0,
+      "fin": 60.0,
+      "fase": "Fase 2"
+    },
+    {
+      "id": "prueba",
+      "rol": "scarleth",
+      "inicio": 60.0,
+      "fin": 69.0,
+      "fase": "Fase 3"
+    },
+    {
+      "id": "resultados",
+      "rol": "diego5",
+      "inicio": 469.45,
+      "fin": 479.45,
+      "fase": "Cierre"
+    }
+  ],
+  "intervenciones_gazebo": [
+    {
+      "id": "plan",
+      "rol": "steeven",
+      "inicio": 70.24,
+      "fin": 90.24
+    },
+    {
+      "id": "acople",
+      "rol": "luis",
+      "inicio": 92.19,
+      "fin": 116.19
+    },
+    {
+      "id": "integracion",
+      "rol": "diego1",
+      "inicio": 118.19,
+      "fin": 140.19
+    },
+    {
+      "id": "clasificar",
+      "rol": "scarleth",
+      "inicio": 142.19,
+      "fin": 160.19
+    },
+    {
+      "id": "interna",
+      "rol": "steeven",
+      "inicio": 171.19,
+      "fin": 187.19
+    },
+    {
+      "id": "replan_e2",
+      "rol": "steeven",
+      "inicio": 205.48,
+      "fin": 224.48
+    },
+    {
+      "id": "retro",
+      "rol": "luis",
+      "inicio": 230.79,
+      "fin": 253.79
+    },
+    {
+      "id": "ensayos",
+      "rol": "diego5",
+      "inicio": 260.19,
+      "fin": 291.19
+    },
+    {
+      "id": "desempate",
+      "rol": "steeven",
+      "inicio": 296.19,
+      "fin": 318.19
+    },
+    {
+      "id": "rasgos",
+      "rol": "scarleth",
+      "inicio": 323.97,
+      "fin": 342.97
+    },
+    {
+      "id": "replan_e5",
+      "rol": "steeven",
+      "inicio": 350.12,
+      "fin": 363.12
+    },
+    {
+      "id": "externa",
+      "rol": "scarleth",
+      "inicio": 368.58,
+      "fin": 388.58
+    },
+    {
+      "id": "tolerancia",
+      "rol": "luis",
+      "inicio": 393.18,
+      "fin": 417.18
+    },
+    {
+      "id": "contraste",
+      "rol": "diego5",
+      "inicio": 419.53,
+      "fin": 438.53
+    },
+    {
+      "id": "datos",
+      "rol": "diego5",
+      "inicio": 445.53,
+      "fin": 463.53
+    }
+  ]
+}

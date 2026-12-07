@@ -288,7 +288,7 @@ Bola & 1,00 & 1,00 & 16\\
 El contraste MATLAB evaluó cinco ventanas y nueve atributos en cada una, siguiendo curtosis de Pearson y desviación muestral \cite{matlab}. Se reauditó su CSV archivado frente a las mismas ventanas y la referencia Python. La diferencia relativa máxima fue $5{,}90\times10^{-13}$\,\%, menor que 0,1\,\% para los 45 valores. La comprobación NumPy--SciPy reproducida en Ubuntu dio un máximo de $2{,}43\times10^{-13}$\,\%. El contraste Keras--NumPy abarcó las 220 probabilidades de prueba, con coincidencia de las 55 decisiones. La licencia local de MATLAB ya no habilitó una segunda ejecución de esa herramienta.
 
 \subsection{Fase 3. Misión y umbrales}
-El replay ROS 2 reprodujo 15 diagnósticos con un evento de acople inyectado. Después se ejecutó Gazebo con GUI a ritmo nominal y se suscribió un monitor a odometría, rangos, diagnósticos y planes. El video muestra los valores en el momento en que llegan al monitor. En la Tabla~\ref{tab:rondas}, E3 abre la primera ronda por criticidad y antigüedad. Al detectar falla interna en E2, su prioridad pasó a 1 y abrió la segunda ronda. E2 volvió a normal y E5 presentó falla de bola. E5 abrió la tercera ronda y pasó a pista externa. Se completaron las 15 visitas y los 15 acoples en 404,65 s de pared, incluidos arranque y cierre.
+El replay ROS 2 reprodujo 15 diagnósticos con un evento de acople inyectado. Después se ejecutó Gazebo con GUI a ritmo nominal y se suscribió un monitor a odometría, rangos, diagnósticos y planes. El video registra el comando de lanzamiento y la llegada de los valores al monitor ROS 2. En la Tabla~\ref{tab:rondas}, E3 abre la primera ronda por criticidad y antigüedad. Al detectar falla interna en E2, su prioridad pasó a 1 y abrió la segunda ronda. E2 volvió a normal y E5 presentó falla de bola. E5 abrió la tercera ronda y pasó a pista externa. Se completaron las 15 visitas y los 15 acoples en 394,59 s de pared, incluidos arranque y cierre.
 
 \begin{table}[!t]
 \caption{Misión nominal registrada en Gazebo}
@@ -305,7 +305,7 @@ Ronda & Plan inicial & Falla detectada\\
 \end{tabularx}
 \end{table}
 
-La misión registró máximos de 9,06 mm y $4{,}86^\circ$ en error longitudinal y angular, 16,57 mm de desviación lateral y 9,40 s simulados de acople medio, con cero reintentos. La Fig.~\ref{fig:gazebo} muestra la interfaz y el registro de la tercera ronda. Las pruebas independientes de la Tabla~\ref{tab:ensayos} se ejecutaron en E1 con cinco repeticiones por configuración, ruido de rango y un intento por repetición. Las 15 confirmaron tolerancia. En el caso residual, el desvío lateral llegó a 32,90 mm porque el par de rangos no mide esa traslación directamente.
+La misión registró máximos de 9,11 mm y $3{,}88^\circ$ en error longitudinal y angular, 11,78 mm de desviación lateral y 9,02 s simulados de acople medio, con cero reintentos. La Fig.~\ref{fig:gazebo} muestra la interfaz y el registro de la tercera ronda. Las pruebas independientes de la Tabla~\ref{tab:ensayos} se ejecutaron en E1 con cinco repeticiones por configuración, ruido de rango y un intento por repetición. Las 15 confirmaron tolerancia. En el caso residual, el desvío lateral llegó a 32,90 mm porque el par de rangos no mide esa traslación directamente.
 
 \begin{figure}[!t]
 \centering
@@ -356,7 +356,7 @@ La navegación depende del pasillo y el tablero conocidos. En una planta con obs
 \begin{enumerate}
 \item La topología de 916 parámetros alcanzó 98,18\,\% de validación y 55/55 aciertos de prueba. Mejoró 9,09 puntos porcentuales de validación respecto a la variante de 452 parámetros.
 \item Se cotejaron nueve atributos en cinco ventanas. Los 45 valores MATLAB archivados quedaron bajo 0,1\,\% de diferencia relativa.
-\item Los 15 ensayos independientes cumplieron $\pm1$ cm y $\pm5^\circ$. La misión nominal confirmó otros 15 acoples, con cero reintentos y máximos de 9,06 mm y $4{,}86^\circ$.
+\item Los 15 ensayos independientes cumplieron $\pm1$ cm y $\pm5^\circ$. La misión nominal confirmó otros 15 acoples, con cero reintentos y máximos de 9,11 mm y $3{,}88^\circ$.
 \item En tres rondas, el primer destino cambió E3 $\to$ E2 $\to$ E5. La prioridad 1 respondió al diagnóstico de la ronda anterior, con 15 visitas verificadas.
 \end{enumerate}
 
@@ -394,7 +394,7 @@ Grupo & 4.\\
 Docente & Erwin Jurado Alarcón.\\
 Fecha máxima oficial & Sábado 5 de diciembre de 2026.\\
 Verificación & 6 de diciembre de 2026.\\
-Repositorio & \href{\repo/tree/avance3-r2}{dlema-jeje/agv-mantenimiento-predictivo}, etiqueta \texttt{avance3-r2}.\\
+Repositorio & \href{\repo/tree/avance3-r3}{dlema-jeje/agv-mantenimiento-predictivo}, etiqueta \texttt{avance3-r3}.\\
 Video de revisión & \videoenlace\\
 Contacto institucional & Los correos de los integrantes no constan en el material del grupo.\\
 \bottomrule

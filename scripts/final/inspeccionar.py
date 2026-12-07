@@ -118,8 +118,8 @@ class Inspector(Node):
                 self.mover()
                 return
             giro = angulo((math.atan2(dy, dx) if distancia > tolerancia else yaw_final) - yaw)
-            v = min(0.20, 1.5 * distancia) if distancia > tolerancia and abs(giro) < 0.18 else 0.
-            self.mover(v, max(-0.9, min(0.9, 2.4 * giro)))
+            v = min(0.24, 1.9 * distancia) if distancia > tolerancia and abs(giro) < 0.18 else 0.
+            self.mover(v, max(-1.45, min(1.45, 4.0 * giro)))
         raise RuntimeError(f"Tiempo de navegación agotado hacia {destino}")
 
     def retirar(self):
@@ -132,7 +132,7 @@ class Inspector(Node):
                 return
             # Mantener componente hacia el pasillo mientras se corrige el rumbo.
             giro = max(-0.7, min(0.7, -2.0 * yaw))
-            velocidad = -0.11 if abs(yaw) < 0.55 else 0.
+            velocidad = -0.19 if abs(yaw) < 0.55 else 0.
             self.mover(velocidad, giro)
         x, y, yaw = self.pose()
         raise RuntimeError(f"Retroceso agotado en x={x:.3f}, y={y:.3f}, yaw={yaw:.3f}.")

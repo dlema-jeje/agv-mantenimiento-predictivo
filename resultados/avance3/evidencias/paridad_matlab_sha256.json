@@ -1,0 +1,14 @@
+{
+  "paridad_matlab.csv": {
+    "sha256_original_windows": "0ce509613e8c7c3f49eb0f27d195c6e7c3dd7499db34153a58e754521b1991e2",
+    "sha256_copia_lf": "da908a16cfdac79f87948af2f48f0d0b3b2b519b65e972befc8cacc2e7a3970a"
+  },
+  "paridad_error_matlab_pct.csv": {
+    "sha256_original_windows": "07485c3317a74df5fffd24f137e0e0b5ba8d0d17b223371dd82d15e5f9975c42",
+    "sha256_copia_lf": "298b7194d660bf68aba1639db507fceccab805d3d239278aac0c7194826cf939"
+  },
+  "paridad_matlab_detalle.csv": {
+    "sha256_original_windows": "2355a6ab8c3b3ac10d79fe53c767793129f1430ea7ae9bcf690e65264fae8369",
+    "sha256_copia_lf": "004c4546b7f8e936c65c33c6cc420dfd8bec8c420fb8eb756d8d40711d0590eb"
+  }
+}

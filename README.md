@@ -4,6 +4,14 @@ Proyecto de simulación y planificación de rutas de un vehículo
 de guiado automático (AGV) para la inspección de cinco estaciones
 industriales de bombeo.
 
+## Avance 3 — Simulación integrada del Grupo 4
+
+La etiqueta **avance3** identifica el informe IEEE y las evidencias de verificación. El AGV completó tres rondas en Gazebo, con 15 acoples y cero reintentos. El primer destino fue E3, E2 y E5, respectivamente.
+
+- [Informe IEEE](resultados/MEC451_P4_Grupo4_Avance3.pdf)
+- [Evidencias y bitácora](entrega_final/BITACORA_AVANCE3.md)
+- [Reproducción y video de revisión](entrega_final/README.md)
+
 ## Tecnologías
 
 - Ubuntu 22.04 sobre WSL2
@@ -105,9 +113,3 @@ utilizado en el desarrollo, que deben adaptarse en otros equipos.
 - El retorno automático a la base queda pendiente.
 - Los registros CWRU no fueron medidos físicamente por el AGV.
 - No se ha implementado todavía un clasificador automático de fallas.
-
-## Avance 3 — MLP e integración
-
-Véase [la guía de entrega final](entrega_final/README.md) para entrenar las dos
-arquitecturas, verificar la extracción de características, lanzar las tres rondas
-y consultar el alcance de la evidencia.

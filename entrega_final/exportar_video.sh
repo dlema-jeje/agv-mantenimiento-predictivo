@@ -3,16 +3,16 @@ set -euo pipefail
 export LC_ALL=C
 
 if [[ $# != 2 ]]; then
-    echo "Uso: $0 grabacion.mkv Video_Final_Simulacion.mp4" >&2
+    echo "Uso: $0 grabacion.mkv video_1080p.mp4" >&2
     exit 2
 fi
+
 duracion=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1")
-factor=$(awk -v d="$duracion" 'BEGIN {
-    if (!(d > 0)) exit 1
-    printf "%.8f", (d > 170 ? 170 / d : 1)
-}')
-ffmpeg -n -i "$1" -map 0:v:0 -an \
-    -vf "setpts=$factor*(PTS-STARTPTS),fps=24,scale=trunc(iw/2)*2:trunc(ih/2)*2" \
-    -c:v libx264 -crf 22 -pix_fmt yuv420p -movflags +faststart "$2"
-ffprobe -v error -show_entries format=duration -of csv=p=0 "$2" |
-    awk '{ if (!($1 > 0 && $1 <= 180)) exit 1; printf "Duración comprobada: %.2f s\n", $1 }'
+if ! awk -v d="$duracion" 'BEGIN { exit !(d > 0 && d <= 480) }'; then
+    echo "La captura debe durar como máximo ocho minutos." >&2
+    exit 1
+fi
+
+ffmpeg -n -i "$1" -map 0:v:0 -map '0:a:0?' \
+    -vf 'scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2' \
+    -c:v libx264 -crf 22 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$2"

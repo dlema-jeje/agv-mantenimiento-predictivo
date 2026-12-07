@@ -57,7 +57,7 @@ Para regenerar el PDF, ejecutar desde entrega_final:
 
 En Overleaf se usa la clase IEEEtran. La fuente del informe espera las figuras relativas de resultados/avance3. En XeTeX se puede usar Times New Roman con los cuatro archivos de fuente legítimos en la carpeta tipografia junto a informe.tex. La compilación sin esos archivos usa una familia compatible con Times. Las fuentes del sistema no se distribuyen con el repositorio.
 
-El máster local se grabó en 1920 × 1080 con terminal, una sola toma de Gazebo a ritmo nominal y cortes entre los bloques de arquitectura, evaluación y misión. La guía PDF indica el orden de narración y los puntos de entrada de las cuatro voces. Para recodificar una captura propia de hasta ocho minutos conservando su ritmo:
+El máster visual de la revisión 2 dura 479,45 s y se grabó en 1920 × 1080. Incluye terminal de evaluación y una toma continua de Gazebo a ritmo nominal con telemetría ROS 2. La guía PDF indica el orden de narración y los puntos de entrada de las cuatro voces. Para recodificar una captura propia de hasta ocho minutos conservando su ritmo:
 
     bash entrega_final/exportar_video.sh grabacion.mkv video_1080p.mp4
 

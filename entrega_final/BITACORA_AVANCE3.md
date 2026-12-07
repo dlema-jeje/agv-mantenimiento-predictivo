@@ -33,3 +33,15 @@ Para colcon, replay y una corrida nueva, consultar COMPILACION_Y_VIDEO.md. Los 1
 ## Preparación de la entrega académica
 
 La captura del grupo registra cuatro personas para cinco roles, con Diego Lema en integración y en datos, pruebas y documentación. El guion da tiempos y parlamentos para las cuatro voces. El enlace con acceso para el docente corresponde a la versión narrada. Los correos institucionales no se incluyeron porque no figuraban en los materiales.
+
+## Revisión 2 del informe y del video
+
+1. Se cotejaron la portada del modelo visual, el formato docente y los criterios de la hoja P4 AGV. Se incorporó el logo ECOTEC del adjunto, una portada centrada y la tabla de contribución. El cuerpo se mantuvo en la plantilla IEEE de dos columnas y la versión completa suma siete páginas con portada y anexo.
+2. Se repitió la misión con GUI a reloj nominal y sin cambios en el controlador. La terminal leyó odometría, rangos, diagnósticos y planes del grafo de ROS 2. Los errores instantáneos de escaneo aparecen arriba y los errores aceptados por el supervisor quedan en el historial de acoples.
+3. Se verificaron tres rondas y 15 acoples con cero reintentos. Los máximos de la nueva toma fueron 9,06 mm y 4,86°, con 16,57 mm laterales y 9,40 s simulados de promedio por acople. El lanzamiento completo duró 404,65 s de pared. El informe, el MP4 y el guion de esta revisión usan esta corrida.
+4. El montaje conserva un bloque continuo de 400,45 s de Gazebo. El resumen Keras y la evaluación con el modelo guardado salen de las ejecuciones grabadas en terminal. El guion relaciona las intervenciones de IA clásica, Mamdani, integración, diagnóstico y validación con los eventos visibles. La edición completa dura 479,45 s.
+5. Los registros nuevos están en resultados/avance3/evidencias/revision2. La matriz de rúbrica señala las secciones de informe y marcas de video. Para la entrega docente, el grupo aporta sus cuatro voces y el enlace a la versión narrada.
+
+Para activar la terminal de la captura en una corrida nueva, use un directorio nuevo, mantenga el mismo ROS_DOMAIN_ID para ambos procesos y haga que el lanzamiento escriba el registro rondas.jsonl dentro de ese directorio.
+
+    python resultados/avance3/evidencias/revision2/monitor_telemetria.py resultados/reproduccion/mi_corrida

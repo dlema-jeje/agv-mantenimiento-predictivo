@@ -17,6 +17,7 @@
 \usepackage[spanish,es-nodecimaldot]{babel}
 \AtBeginDocument{\let\%\IEEEpercent}
 \usepackage{amsmath,graphicx,booktabs,tabularx,array}
+\usepackage[table]{xcolor}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Vehículo autoguiado para mantenimiento predictivo},pdfauthor={Grupo 4, Universidad ECOTEC}}
@@ -34,10 +35,45 @@
 \newcommand{\repo}{https://github.com/dlema-jeje/agv-mantenimiento-predictivo}
 \newcommand{\videoenlace}{Máster visual local. El grupo añade las cuatro voces antes de publicar el enlace docente.}
 
+
+\definecolor{cabeceraAnexo}{HTML}{DCE7F2}
+\definecolor{campoAnexo}{HTML}{F1F1F1}
+\newcommand{\portadagrupo}{%
+\onecolumn
+\thispagestyle{empty}
+\begin{center}
+\vspace*{13pt}
+\includegraphics[width=.56\paperwidth]{logo_ecotec_portada.png}\par
+\vspace{23pt}
+{\bfseries\large Autómatas y Expertos\par}
+\vspace{13pt}
+{\large Proyecto Avance \#3\par}
+\vspace{9pt}
+{Proyecto 4 \quad Grupo 4\par}
+\vspace{35pt}
+{\bfseries Integrantes\par}
+\vspace{13pt}
+Diego Lema Rugel\par\vspace{12pt}
+Steeven Antonio Haro Acosta\par\vspace{12pt}
+Luis Orozco Mindiola\par\vspace{12pt}
+Scarleth Enríquez Damián\par
+\vspace{16pt}
+{\bfseries Docente\par}
+\vspace{9pt}
+Erwin Jurado Alarcón\par
+\vspace{32pt}
+{\bfseries Fecha de revisión\par}
+\vspace{3pt}
+6 de diciembre de 2026\par
+\end{center}
+\twocolumn
+}
+
 \title{Vehículo autoguiado (AGV) para mantenimiento predictivo con acople difuso y diagnóstico de fallas por vibración}
 \author{\IEEEauthorblockN{Diego Lema Rugel, Steeven Antonio Haro Acosta, Luis Orozco Mindiola y Scarleth Enríquez Damián}
 \IEEEauthorblockA{Universidad ECOTEC, Ingeniería Mecatrónica\\MEC451 Autómatas y Expertos, Grupo 4}}
 \begin{document}
+\portadagrupo
 \maketitle
 
 \begin{abstract}
@@ -53,7 +89,7 @@ Una falla localizada en un rodamiento puede manifestarse en la aceleración ante
 
 El Proyecto 4 de MEC451 \cite{enunciado} integra la planificación y priorización del Avance 1, el acople difuso del Avance 2 y la MLP de diagnóstico del Avance 3. La meta es acoplarse dentro de tolerancia en al menos el 90\,\% de los intentos, alcanzar una exactitud de al menos el 92\,\% en prueba y reordenar la ruta tras detectar una falla. Se evalúan las tres metas en una planta simulada con un TurtleBot3 Waffle. La Fig.~\ref{fig:planta} muestra el tablero y la línea de tránsito en el marco del mundo.
 
-El grupo vincula la clase diagnóstica con la siguiente visita, comprueba el acople con dos rangos y verifica que el diagnóstico desplegado conserve la transformación de datos y los pesos del entrenamiento. La Sección II presenta los principios, la III describe las tres fases de implementación y la IV compara sus resultados con la rúbrica. Las Secciones V y VI discuten la validez de la evidencia y las conclusiones.
+El grupo vincula la clase diagnóstica con la ruta, comprueba el acople con dos rangos y verifica los pesos y el escalado de la inferencia. Las Secciones II a IV presentan los fundamentos, la implementación y los resultados. Las Secciones V y VI discuten la validez de la evidencia y exponen las conclusiones.
 
 \begin{figure}[!t]
 \centering
@@ -124,7 +160,7 @@ R4 & Resto de las condiciones válidas & 3\\
 Nav2/DWB se empleó en avances previos y presentó problemas de aproximación a una placa. El lanzamiento integrado conserva la priorización y usa un seguidor odométrico para el pasillo conocido, con tránsito en $x=0{,}50$ m y preacople en $x=0{,}76$ m. La misión grabada usó límites de $0{,}24$ m/s en avance, $0{,}19$ m/s en retirada y $1{,}45$ rad/s en giro \cite{robotis}. El mundo conservó el paso de física de 1 ms y el objetivo nominal de 1000 pasos/s.
 
 \subsection{Controlador difuso del Avance 2}
-Las entradas $\ed\in[-0{,}05,0{,}45]$ m y $\et\in[-20,20]^\circ$ tienen cinco conjuntos triangulares o trapezoidales por variable. Las salidas $v\in[-0{,}05,0{,}15]$ m/s y $\omega\in[-0{,}8,0{,}8]$ rad/s gobiernan las velocidades lineal y angular. Las 25 reglas permiten avanzar lejos, aproximar cerca, realinear, detenerse o retroceder. Con error angular positivo grande y distancia muy cercana se inhibe el avance y se ordena giro negativo. Con distancia y ángulo centrados se ordena detenerse. La Fig.~\ref{fig:mf} resume los conjuntos base.
+Las entradas $\ed\in[-0{,}05,0{,}45]$ m y $\et\in[-20,20]^\circ$ tienen cinco conjuntos triangulares o trapezoidales por variable. Las salidas $v\in[-0{,}05,0{,}15]$ m/s y $\omega\in[-0{,}8,0{,}8]$ rad/s gobiernan las velocidades lineal y angular. Las 25 reglas permiten avanzar lejos, aproximar cerca, realinear, detenerse o retroceder. Con error angular positivo grande y distancia muy cercana se inhibe el avance y se ordena giro negativo. Con distancia y ángulo centrados se ordena detenerse. En la Fig.~\ref{fig:mf}, el conjunto Acoplado es triangular con soporte de $-0{,}015$ a $0{,}015$ m. El conjunto Cero de orientación tiene soporte de $-5^\circ$ a $5^\circ$. Sus soportes guían la acción difusa y la secuencia comprueba aparte la tolerancia del acople.
 
 \begin{figure}[!t]
 \centering
@@ -193,7 +229,7 @@ La Fig.~\ref{fig:curvas} muestra descensos de pérdida. El Dropout aumenta la va
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=.75\textwidth]{curvas_mlp.pdf}
+\includegraphics[width=.70\textwidth]{curvas_mlp.pdf}
 \caption{Historial de pérdida y exactitud de las dos arquitecturas. Las curvas proceden de los CSV generados por el entrenamiento.}
 \label{fig:curvas}
 \end{figure*}
@@ -212,7 +248,7 @@ Ocultas & Parámetros & Exactitud & Pérdida\\
 \end{tabular}
 \end{table}
 
-El modelo cargado desde disco obtuvo 54/55 aciertos de validación. La única confusión fue una ventana normal etiquetada como bola, con sensibilidad $6/7$ para normal y precisión $16/17$ para bola. Es compatible con descriptores de impulsividad sensibles a transitorios ajenos al defecto. Un error aislado no permite atribuir la causa a una característica específica.
+El modelo cargado desde disco obtuvo 54/55 aciertos de validación. La única confusión fue una ventana normal etiquetada como bola, con sensibilidad $6/7$ para normal y precisión $16/17$ para bola. Los descriptores de impulsividad también responden a transitorios ajenos al defecto. Haría falta revisar esa ventana y contrastarla con más registros para identificar la causa.
 
 \subsection{Fase 3. Prueba y contraste de características}
 La MLP clasificó 55/55 ventanas de prueba, con pérdida de 0,04228. La Tabla~\ref{tab:confusion} presenta la matriz, con clases reales en filas y predicciones en columnas. La Tabla~\ref{tab:metricas} informa precisión y sensibilidad. No hubo confusiones en esta partición de cuatro registros de una sola carga.
@@ -252,7 +288,7 @@ Bola & 1,00 & 1,00 & 16\\
 El contraste MATLAB evaluó cinco ventanas y nueve atributos en cada una, siguiendo curtosis de Pearson y desviación muestral \cite{matlab}. Se reauditó su CSV archivado frente a las mismas ventanas y la referencia Python. La diferencia relativa máxima fue $5{,}90\times10^{-13}$\,\%, menor que 0,1\,\% para los 45 valores. La comprobación NumPy--SciPy reproducida en Ubuntu dio un máximo de $2{,}43\times10^{-13}$\,\%. El contraste Keras--NumPy abarcó las 220 probabilidades de prueba, con coincidencia de las 55 decisiones. La licencia local de MATLAB ya no habilitó una segunda ejecución de esa herramienta.
 
 \subsection{Fase 3. Misión y umbrales}
-El replay ROS 2 reprodujo 15 diagnósticos con un evento de acople inyectado. Después se ejecutó Gazebo con GUI en un lanzamiento continuo a ritmo nominal. En la Tabla~\ref{tab:rondas}, E3 abre la primera ronda por criticidad y antigüedad. Al detectar falla interna en E2, su prioridad pasó a 1 y abrió la segunda ronda. E2 volvió a normal y E5 presentó falla de bola. E5 abrió la tercera ronda y pasó a pista externa. Se completaron las 15 visitas y los 15 acoples en 392,95 s de pared, incluidos arranque y cierre.
+El replay ROS 2 reprodujo 15 diagnósticos con un evento de acople inyectado. Después se ejecutó Gazebo con GUI a ritmo nominal y se suscribió un monitor a odometría, rangos, diagnósticos y planes. El video muestra los valores en el momento en que llegan al monitor. En la Tabla~\ref{tab:rondas}, E3 abre la primera ronda por criticidad y antigüedad. Al detectar falla interna en E2, su prioridad pasó a 1 y abrió la segunda ronda. E2 volvió a normal y E5 presentó falla de bola. E5 abrió la tercera ronda y pasó a pista externa. Se completaron las 15 visitas y los 15 acoples en 404,65 s de pared, incluidos arranque y cierre.
 
 \begin{table}[!t]
 \caption{Misión nominal registrada en Gazebo}
@@ -269,12 +305,12 @@ Ronda & Plan inicial & Falla detectada\\
 \end{tabularx}
 \end{table}
 
-La misión registró máximos de 9,64 mm y $3{,}63^\circ$ en error longitudinal y angular, 16,67 mm de desviación lateral y 9,24 s simulados de acople medio, con cero reintentos. La Fig.~\ref{fig:gazebo} muestra la interfaz y el registro de la tercera ronda. Las pruebas independientes de la Tabla~\ref{tab:ensayos} se ejecutaron en E1 con cinco repeticiones por configuración, ruido de rango y un intento por repetición. Las 15 confirmaron tolerancia. En el caso residual, el desvío lateral llegó a 32,90 mm porque el par de rangos no mide esa traslación directamente.
+La misión registró máximos de 9,06 mm y $4{,}86^\circ$ en error longitudinal y angular, 16,57 mm de desviación lateral y 9,40 s simulados de acople medio, con cero reintentos. La Fig.~\ref{fig:gazebo} muestra la interfaz y el registro de la tercera ronda. Las pruebas independientes de la Tabla~\ref{tab:ensayos} se ejecutaron en E1 con cinco repeticiones por configuración, ruido de rango y un intento por repetición. Las 15 confirmaron tolerancia. En el caso residual, el desvío lateral llegó a 32,90 mm porque el par de rangos no mide esa traslación directamente.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=.91\columnwidth]{gazebo_mision.png}
-\caption{Gazebo y terminal de evidencia en la tercera ronda. Se registran las clases y los errores de acople.}
+\includegraphics[width=.87\columnwidth]{gazebo_mision.png}
+\caption{Gazebo y terminal ROS 2 en la tercera ronda. Se muestran los datos recibidos y los acoples confirmados.}
 \label{fig:gazebo}
 \end{figure}
 
@@ -320,7 +356,7 @@ La navegación depende del pasillo y el tablero conocidos. En una planta con obs
 \begin{enumerate}
 \item La topología de 916 parámetros alcanzó 98,18\,\% de validación y 55/55 aciertos de prueba. Mejoró 9,09 puntos porcentuales de validación respecto a la variante de 452 parámetros.
 \item Se cotejaron nueve atributos en cinco ventanas. Los 45 valores MATLAB archivados quedaron bajo 0,1\,\% de diferencia relativa.
-\item Los 15 ensayos independientes cumplieron $\pm1$ cm y $\pm5^\circ$. La misión nominal confirmó otros 15 acoples, con cero reintentos y máximos de 9,64 mm y $3{,}63^\circ$.
+\item Los 15 ensayos independientes cumplieron $\pm1$ cm y $\pm5^\circ$. La misión nominal confirmó otros 15 acoples, con cero reintentos y máximos de 9,06 mm y $4{,}86^\circ$.
 \item En tres rondas, el primer destino cambió E3 $\to$ E2 $\to$ E5. La prioridad 1 respondió al diagnóstico de la ronda anterior, con 15 visitas verificadas.
 \end{enumerate}
 
@@ -349,14 +385,16 @@ La navegación depende del pasillo y el tablero conocidos. En una planta con obs
 \end{center}
 
 \noindent\textbf{Datos de la entrega}\\[4pt]
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{.23\textwidth}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\columncolor{campoAnexo}\raggedright\arraybackslash\bfseries}p{.23\textwidth}X@{}}
 \toprule
+\rowcolor{cabeceraAnexo}Campo & \textbf{Datos del Grupo 4}\\
+\midrule
 Proyecto & Vehículo autoguiado (AGV) para mantenimiento predictivo con acople difuso y diagnóstico de fallas por vibración.\\
 Grupo & 4.\\
 Docente & Erwin Jurado Alarcón.\\
 Fecha máxima oficial & Sábado 5 de diciembre de 2026.\\
 Verificación & 6 de diciembre de 2026.\\
-Repositorio & \href{\repo/tree/avance3}{dlema-jeje/agv-mantenimiento-predictivo}, etiqueta \texttt{avance3}.\\
+Repositorio & \href{\repo/tree/avance3-r2}{dlema-jeje/agv-mantenimiento-predictivo}, etiqueta \texttt{avance3-r2}.\\
 Video de revisión & \videoenlace\\
 Contacto institucional & Los correos de los integrantes no constan en el material del grupo.\\
 \bottomrule
@@ -366,7 +404,7 @@ Contacto institucional & Los correos de los integrantes no constan en el materia
 \noindent\textbf{Contribuciones según el reparto del grupo}\\[4pt]
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.20\textwidth}X@{}}
 \toprule
-Rol & Integrante & Módulo principal y secciones del informe\\
+\rowcolor{cabeceraAnexo}\textbf{Rol} & \textbf{Integrante} & \textbf{Módulo principal y secciones del informe}\\
 \midrule
 1. Líder e integración & Diego Lema Rugel & Arquitectura ROS 2, integración de tópicos y misión. I, III-A, III-F y IV-C.\\
 2. IA clásica & Steeven Antonio Haro Acosta & Mapa, costes, prioridad y ruta. II-A, III-B y IV-C.\\

@@ -1,0 +1,21 @@
+{
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "20/1",
+      "duration": "479.450000"
+    },
+    {
+      "codec_name": "aac",
+      "r_frame_rate": "0/0",
+      "duration": "479.338000"
+    }
+  ],
+  "format": {
+    "duration": "479.450000",
+    "size": "80770795"
+  }
+}

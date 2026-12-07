@@ -1,0 +1,90 @@
+{
+  "duracion": 479.45,
+  "mision": {
+    "inicio": 69.0,
+    "fin": 469.45,
+    "duracion": 400.45
+  },
+  "hitos": {
+    "ronda_1": 69.74,
+    "primer_acople": 91.19,
+    "e2_pista_interna": 170.89,
+    "ronda_2": 205.08,
+    "e2_normal": 230.19,
+    "e5_bola": 349.97,
+    "ronda_3": 353.47,
+    "e5_pista_externa": 368.18,
+    "ultimo_acople": 465.53
+  },
+  "resultados": {
+    "rondas": 3,
+    "visitas": 15,
+    "primeras": [
+      "E3",
+      "E2",
+      "E5"
+    ],
+    "max_ed_m": 0.009059103122902007,
+    "max_et_deg": 4.8618864233826375,
+    "max_lateral_m": 0.016572890450421207,
+    "acople_promedio_s": 9.4044,
+    "reintentos": 0,
+    "lanzamiento_pared_s": 404.650472,
+    "video_intervalo_fuente_s": [
+      3.95,
+      404.4
+    ],
+    "aceleracion": 1
+  },
+  "fases": [
+    {
+      "id": "portada",
+      "fase": "Presentación",
+      "rol": "diego1",
+      "inicio": 0.0,
+      "fin": 14.0
+    },
+    {
+      "id": "arquitectura",
+      "fase": "Fase 1",
+      "rol": "scarleth",
+      "inicio": 14.0,
+      "fin": 27.0
+    },
+    {
+      "id": "grafo",
+      "fase": "Fase 1",
+      "rol": "diego1",
+      "inicio": 27.0,
+      "fin": 37.0
+    },
+    {
+      "id": "curvas",
+      "fase": "Fase 2",
+      "rol": "scarleth",
+      "inicio": 37.0,
+      "fin": 49.0
+    },
+    {
+      "id": "validacion",
+      "fase": "Fase 2",
+      "rol": "scarleth",
+      "inicio": 49.0,
+      "fin": 60.0
+    },
+    {
+      "id": "prueba",
+      "fase": "Fase 3",
+      "rol": "scarleth",
+      "inicio": 60.0,
+      "fin": 69.0
+    },
+    {
+      "id": "resultados",
+      "fase": "Cierre",
+      "rol": "diego5",
+      "inicio": 469.45,
+      "fin": 479.45
+    }
+  ]
+}

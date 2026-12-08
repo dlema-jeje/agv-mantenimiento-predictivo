@@ -1,0 +1,107 @@
+{
+  "archivo": "MEC451_P4_Grupo4_Avance3_video.mp4",
+  "enlace_youtube": "https://youtu.be/_wAbilwJ3qY",
+  "duracion_segundos": 479.493,
+  "resolucion_px": [
+    1920,
+    1080
+  ],
+  "codigo_video": "h264",
+  "codigo_audio": "aac",
+  "sha256": "6251caa8bca0df80804bc93448dde9d4ae22c7975a0e975b7049e2d9c5b65e55",
+  "decodificacion_completa": true,
+  "comparacion_con_captura_original": {
+    "fotogramas_a_2_fps": 959,
+    "diferencia_gris_p95": 0.228
+  },
+  "audio_presente_en_intervenciones": [
+    {
+      "bloque": "portada",
+      "segundos_con_audio": 11.4
+    },
+    {
+      "bloque": "arquitectura",
+      "segundos_con_audio": 11.7
+    },
+    {
+      "bloque": "grafo",
+      "segundos_con_audio": 7.8
+    },
+    {
+      "bloque": "curvas",
+      "segundos_con_audio": 9.8
+    },
+    {
+      "bloque": "validacion",
+      "segundos_con_audio": 9.2
+    },
+    {
+      "bloque": "prueba",
+      "segundos_con_audio": 8.2
+    },
+    {
+      "bloque": "plan",
+      "segundos_con_audio": 13.1
+    },
+    {
+      "bloque": "acople",
+      "segundos_con_audio": 17.1
+    },
+    {
+      "bloque": "integracion",
+      "segundos_con_audio": 16.3
+    },
+    {
+      "bloque": "clasificar",
+      "segundos_con_audio": 11.6
+    },
+    {
+      "bloque": "interna",
+      "segundos_con_audio": 8.2
+    },
+    {
+      "bloque": "replan_e2",
+      "segundos_con_audio": 7.5
+    },
+    {
+      "bloque": "retro",
+      "segundos_con_audio": 12.4
+    },
+    {
+      "bloque": "ensayos",
+      "segundos_con_audio": 20.0
+    },
+    {
+      "bloque": "desempate",
+      "segundos_con_audio": 4.3
+    },
+    {
+      "bloque": "rasgos",
+      "segundos_con_audio": 11.7
+    },
+    {
+      "bloque": "replan_e5",
+      "segundos_con_audio": 7.0
+    },
+    {
+      "bloque": "externa",
+      "segundos_con_audio": 8.9
+    },
+    {
+      "bloque": "tolerancia",
+      "segundos_con_audio": 12.2
+    },
+    {
+      "bloque": "contraste",
+      "segundos_con_audio": 14.8
+    },
+    {
+      "bloque": "datos",
+      "segundos_con_audio": 15.0
+    },
+    {
+      "bloque": "resultados",
+      "segundos_con_audio": 6.0
+    }
+  ]
+}

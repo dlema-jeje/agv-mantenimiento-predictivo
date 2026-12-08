@@ -4,13 +4,16 @@ Proyecto de simulación y planificación de rutas de un vehículo
 de guiado automático (AGV) para la inspección de cinco estaciones
 industriales de bombeo.
 
-## Avance 3 — Simulación integrada del Grupo 4
+## Entregas del proyecto
 
-La etiqueta **avance3-r3** identifica el informe IEEE revisado y la evidencia de la validación y de la corrida con telemetría ROS 2. El AGV completó tres rondas en Gazebo, con 15 acoples y cero reintentos. El primer destino fue E3, E2 y E5, respectivamente.
+| Entrega | Material |
+| --- | --- |
+| **Avance 1** | [Mapa, priorización, rutas y resultados](https://github.com/dlema-jeje/agv-mantenimiento-predictivo/tree/avance1/resultados/avance1) |
+| **Avance 2** | [Controlador difuso, pruebas y documentación](https://github.com/dlema-jeje/agv-mantenimiento-predictivo/tree/avance2/entrega_avance2) |
+| **Avance 3** | [Integración, resultados y evidencias](entrega_final/README.md) · [Video narrado](https://youtu.be/_wAbilwJ3qY) |
+| **Informe IEEE** | [Descargar el informe del Avance 3 (PDF)](resultados/MEC451_P4_Grupo4_Avance3.pdf) |
 
-- [Informe IEEE](resultados/MEC451_P4_Grupo4_Avance3.pdf)
-- [Evidencias y bitácora](entrega_final/BITACORA_AVANCE3.md)
-- [Reproducción y video de revisión](entrega_final/README.md)
+La entrega integrada del Grupo 4 está identificada con la etiqueta [avance3](https://github.com/dlema-jeje/agv-mantenimiento-predictivo/tree/avance3).
 
 ## Tecnologías
 

@@ -1,4 +1,4 @@
-# Cotejo de la revisión 3 con las rúbricas del Proyecto 4
+# Cotejo del Avance 3 con las rúbricas del Proyecto 4
 
 ## Informe técnico
 
@@ -12,7 +12,7 @@
 | Prueba y criterios mínimos, 8 puntos | IV-C. Tabla de tres rondas, 15/15 ensayos independientes de acople y 55/55 ventanas de prueba. Los primeros destinos fueron E3, E2 y E5. |
 | Discusión, conclusiones y referencias, 8 puntos | V, VI y referencias. Límites de la planta simulada y de CWRU a una sola carga. Cuatro conclusiones con números y 12 referencias, incluidas las de Russell y Norvig, Goodfellow et al. y Alpaydin. |
 
-La asignación del grupo identifica cuatro personas para cinco roles. Diego Lema cubre integración y datos, pruebas y documentación. Los correos institucionales y el enlace con acceso para el docente se completan con los datos del grupo y la versión narrada.
+La asignación del grupo identifica cuatro personas para cinco roles. Diego Lema cubre integración y datos, pruebas y documentación. El anexo contiene el enlace de GitHub y el del video narrado. Los correos institucionales no constan en el material del grupo.
 
 ## Video de revisión
 
@@ -21,7 +21,7 @@ La asignación del grupo identifica cuatro personas para cinco roles. Diego Lema
 | Diseño, 24 puntos | 0:14–0:37. Resumen real del modelo guardado, parámetros, justificación de la MLP y grafo de la arquitectura ROS 2. |
 | Entrenamiento y validación, 24 puntos | 0:37–1:00. Curvas de las dos arquitecturas con diagnóstico escrito. Desde 0:49, escritura y ejecución del comando en terminal. La salida de validación se ve en 0:55,27 y confirma 54/55 y 98,18 %. |
 | Evaluación e integración, 32 puntos | Desde 1:00. Matriz 4 × 4 y terminal con el comando de ROS 2, ejecutado en 1:06,76. La toma continua incluye la apertura de Gazebo y las tres rondas hasta 7:40,30. La terminal muestra odometría, rangos, diagnóstico y ruta en vivo. El cierre muestra el orden de las visitas y los acoples por ronda junto con las metas. |
-| Narración y participación, 10 puntos | El guion asigna un parlamento sobre su aporte a cada uno de los cuatro integrantes y los relaciona con eventos de la simulación. Las voces del grupo se montan sobre el máster. |
-| Requisitos técnicos, 10 puntos | 1920 × 1080, MP4 H.264, 479,45 s. Tres rondas a ritmo nominal y sin cortes internos. Al entregar, corresponde añadir el audio y comprobar el enlace de YouTube o Drive. |
+| Narración y participación, 10 puntos | El guion relaciona los aportes de cuatro integrantes con eventos de la simulación. En el [video narrado](https://youtu.be/_wAbilwJ3qY) se conservan las marcas de las 22 intervenciones. |
+| Requisitos técnicos, 10 puntos | 1920 × 1080, MP4 H.264 con audio, 479,493 s. Tres rondas a ritmo nominal y sin cortes internos. El enlace de YouTube figura en el README y en el anexo del informe. |
 
-La [bitácora](BITACORA_AVANCE3.md) identifica los registros de prueba. Los tiempos exactos de la revisión 3 quedan en [cronologia_video.json](../resultados/avance3/evidencias/revision3/cronologia_video.json).
+La [bitácora](BITACORA_AVANCE3.md) identifica los registros de prueba. Las marcas de grabación quedan en [cronologia_video.json](../resultados/avance3/evidencias/cronologia_video.json).

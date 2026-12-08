@@ -1,24 +1,12 @@
-# Guía de defensa oral · MEC451 U3S7
+# Guía de revisión y demostración · MEC451 U3S7
 
-La versión para presentar está en la rama [avance3-final](https://github.com/dlema-jeje/agv-mantenimiento-predictivo/tree/avance3-final).
-En WSL, la raíz es /home/diego/agv-avance3-video y esta guía queda en
-/home/diego/agv-avance3-video/entrega_final/DEFENSA.md.
-En Windows, la carpeta de entrega es
-\\wsl.localhost\Ubuntu-22.04\home\diego\agv-avance3-video\entrega_final.
+La entrega está en [avance3](https://github.com/dlema-jeje/agv-mantenimiento-predictivo/tree/avance3). El [video narrado](https://youtu.be/_wAbilwJ3qY), el informe y el guion documentan la misma corrida en Gazebo.
 
-## 1. Preparar y abrir los archivos
+## 1. Abrir el informe y el guion
 
-En Ubuntu WSL:
+Desde la raíz del repositorio en Ubuntu:
 
-    cd "$HOME/agv-avance3-video" &&
-    git pull --ff-only origin avance3-final &&
-    git rev-parse --short HEAD &&
-    ls -l entrega_final/{DEFENSA.md,Informe_IEEE_Avance_3.pdf,Video_Avance_3.mp4} &&
-    explorer.exe "$(wslpath -w "$PWD/entrega_final")"
-
-Para consultar la guía sin salir de WSL, ejecutar:
-
-    less entrega_final/DEFENSA.md
+    ls -l resultados/MEC451_P4_Grupo4_Avance3.pdf entrega_final/Guion_video_MEC451_P4_Grupo4_Avance3.pdf
 
 ## 2. Orden de la exposición y evidencia de cada punto
 
@@ -27,21 +15,16 @@ el archivo equivalente en GitHub.
 
 | Qué mostrar | Archivo en GitHub y ruta relativa en WSL | Qué explicar |
 | --- | --- | --- |
-| Informe y rúbrica | [entrega_final/Informe_IEEE_Avance_3.pdf](Informe_IEEE_Avance_3.pdf) y [entrega_final/MATRIZ_RUBRICA.md](MATRIZ_RUBRICA.md) | El AGV inspecciona por prioridad, se acopla, diagnostica y reordena las próximas visitas. |
+| Informe y rúbrica | [Informe IEEE](../resultados/MEC451_P4_Grupo4_Avance3.pdf) y [entrega_final/MATRIZ_RUBRICA.md](MATRIZ_RUBRICA.md) | El AGV inspecciona por prioridad, se acopla, diagnostica y reordena las próximas visitas. |
 | Diseño de la MLP | [scripts/final/entrenar.py](../scripts/final/entrenar.py) y [resultados/final/auditoria_rubrica.json](../resultados/final/auditoria_rubrica.json) | Nueve entradas, dos capas ocultas de 32 y 16, ReLU, Dropout 0,20 y cuatro salidas Softmax. 916 parámetros. |
 | Entrenamiento y selección | [resultados/final/curvas.png](../resultados/final/curvas.png) y [resultados/final/resumen.json](../resultados/final/resumen.json) | Adam 0,001, entropía categórica y parada por pérdida de validación. Dos capas lograron 98,18 % frente a 89,09 % de una capa. |
 | Prueba del diagnóstico | [resultados/final/confusion.png](../resultados/final/confusion.png) y [resultados/final/metricas.csv](../resultados/final/metricas.csv) | 55/55 aciertos, precisión y recall de 1,00 en cada clase. Se usaron tramos disjuntos de cuatro registros CWRU a 0 hp. |
 | MATLAB frente a Python | [matlab/final/verificar_caracteristicas.m](../matlab/final/verificar_caracteristicas.m) y [datos/final/paridad_ventanas.csv](../datos/final/paridad_ventanas.csv) | Cinco ventanas y nueve características por ventana. Límite de 0,1 % por valor. El CSV de salida se genera en tu equipo. |
-| Acople independiente | [resultados/final/acople_rangos_pareados.jsonl](../resultados/final/acople_rangos_pareados.jsonl) | 5/5 frontal, 5/5 con 15° y 5/5 con error residual de 3 cm y 10°. Son 15 intentos independientes. |
-| Misión y prioridad | [resultados/final/gazebo_wsl_gui_resumen.json](../resultados/final/gazebo_wsl_gui_resumen.json) y [resultados/final/gazebo_video_rangos_pareados.jsonl](../resultados/final/gazebo_video_rangos_pareados.jsonl) | Tu corrida en WSL completó tres rondas y 15 visitas, cero reintentos, 134,994 s y primeros destinos E3 → E2 → E5. El JSONL enlazado corresponde a la prueba autónoma con rangos sincronizados. |
-| Video | [entrega_final/Video_Avance_3.mp4](Video_Avance_3.mp4) | El video narrado dura 150 s. Si presentas tu captura de Gazebo, verifica también su duración antes de entregar. |
+| Acople independiente | [Ensayos de acople](../resultados/avance3/evidencias/ensayos_acople.jsonl) | 5/5 frontal, 5/5 con 15° y 5/5 con error residual de 3 cm y 10°. Son 15 intentos independientes. |
+| Misión y prioridad | [Resumen de la misión](../resultados/avance3/evidencias/mision_nominal_resumen.json) y [registro JSONL](../resultados/avance3/evidencias/mision_nominal.jsonl) | La toma completó tres rondas y 15 visitas, con cero reintentos y primeros destinos E3 → E2 → E5. Los errores máximos fueron 9,11 mm y 3,88°. |
+| Video | [Video narrado en YouTube](https://youtu.be/_wAbilwJ3qY) | El MP4 final dura 479,493 s en 1080p. |
 
-Para abrir las gráficas y comprobar la duración del video desde WSL:
-
-    cd "$HOME/agv-avance3-video"
-    explorer.exe "$(wslpath -w "$PWD/resultados/final")"
-    ffprobe -v error -show_entries format=duration -of default=nw=1 \
-      entrega_final/Video_Avance_3.mp4
+La [verificación del MP4](../resultados/avance3/evidencias/verificacion_video_final.json) documenta la duración, la resolución y el audio.
 
 ## 3. Reproducir y guardar la prueba MATLAB–Python
 
@@ -77,8 +60,8 @@ gazebo_rondas_archivadas corresponden a otro registro histórico.
 Con el entorno anterior activado, las comprobaciones de evidencias publicadas
 se ejecutan desde la raíz:
 
-    python3 scripts/final/validar_ensayos.py resultados/final/acople_rangos_pareados.jsonl
-    python3 scripts/final/validar_gazebo.py resultados/final/gazebo_video_rangos_pareados.jsonl
+    python3 scripts/final/validar_ensayos.py resultados/avance3/evidencias/ensayos_acople.jsonl
+    python3 scripts/final/validar_gazebo.py resultados/avance3/evidencias/mision_nominal.jsonl
 
 Para una demostración en vivo, abre una terminal WSL nueva:
 
@@ -93,7 +76,7 @@ Con la compilación terminada, inicia OBS si vas a grabar y ejecuta:
 
     mkdir -p resultados/reproduccion
     RONDA="resultados/reproduccion/defensa_$(date +%Y%m%d_%H%M%S).jsonl"
-    time ros2 launch agv_avance3 avance3.launch.py gui:=true video:=true registro:="$RONDA"
+    time ros2 launch agv_avance3 avance3.launch.py gui:=true video:=false registro:="$RONDA"
     python3 scripts/final/validar_gazebo.py "$RONDA"
 
 Para ver los mensajes en vivo, ejecuta cada comando echo en una terminal

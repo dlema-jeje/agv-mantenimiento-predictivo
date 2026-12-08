@@ -57,8 +57,8 @@ Para regenerar el PDF, ejecutar desde entrega_final:
 
 En Overleaf se usa la clase IEEEtran. La fuente del informe espera las figuras relativas de resultados/avance3. En XeTeX se puede usar Times New Roman con los cuatro archivos de fuente legítimos en la carpeta tipografia junto a informe.tex. La compilación sin esos archivos usa una familia compatible con Times. Las fuentes del sistema no se distribuyen con el repositorio.
 
-El máster visual de la revisión 3 dura 479,45 s y se grabó en 1920 × 1080. En la terminal lateral se escribe y ejecuta el comando de validación y se leen los resultados. La toma de la misión empieza antes del comando de lanzamiento y sigue hasta completar las tres rondas de Gazebo con telemetría ROS 2 a ritmo nominal. La guía PDF indica el orden de narración y los puntos de entrada de las cuatro voces. Para recodificar una captura propia de hasta ocho minutos conservando su ritmo:
+El [video de revisión](https://youtu.be/_wAbilwJ3qY) dura 479,493 s y se grabó en 1920 × 1080. En la terminal lateral se escribe y ejecuta el comando de validación y se leen los resultados. La toma de la misión empieza antes del comando de lanzamiento y sigue hasta completar las tres rondas de Gazebo con telemetría ROS 2 a ritmo nominal. La guía PDF indica el orden de narración y los puntos de entrada de las cuatro voces. Para recodificar una captura propia de hasta ocho minutos conservando su ritmo:
 
     bash entrega_final/exportar_video.sh grabacion.mkv video_1080p.mp4
 
-Para la entrega académica, el enlace en el README debe abrir la versión narrada con acceso para el docente.
+El enlace a la versión narrada figura en el README y en el anexo del informe IEEE.

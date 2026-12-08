@@ -2,13 +2,14 @@
 
 Simulación de un AGV para inspeccionar cinco estaciones, confirmar el acople, clasificar la vibración y actualizar la prioridad de la ruta.
 
+- [Video narrado del Avance 3](https://youtu.be/_wAbilwJ3qY)
 - [Informe IEEE](../resultados/MEC451_P4_Grupo4_Avance3.pdf)
 - [Guion de narración por rol](Guion_video_MEC451_P4_Grupo4_Avance3.pdf)
 - [Bitácora y resultados verificables](BITACORA_AVANCE3.md)
 - [Compilación, reproducción y video](COMPILACION_Y_VIDEO.md)
 - [Evidencias de la entrega](../resultados/avance3/evidencias/)
 
-## Resultados de la revisión 3
+## Resultados verificados
 
 | Criterio | Resultado del 6 de diciembre de 2026 |
 | --- | --- |
@@ -22,6 +23,8 @@ Simulación de un AGV para inspeccionar cinco estaciones, confirmar el acople, c
 
 ## Video de revisión
 
-El máster visual revisado de 7:59 está en la carpeta local de la revisión 3 con el nombre MEC451_P4_Grupo4_Avance3_video.mp4. En 0:49 se escribe el comando de evaluación en una terminal lateral y se leen los resultados del modelo guardado. En 1:06,76 se ejecuta el lanzamiento de ROS 2. La misma toma registra la apertura de Gazebo y las tres rondas a velocidad nominal. La terminal muestra en vivo odometría, rangos, diagnóstico y ruta, con tarjetas de aporte por rol. El grupo graba las voces, las añade según el guion y coloca el enlace de YouTube no listado o Drive para el docente en esta sección.
+[Ver el video narrado en YouTube](https://youtu.be/_wAbilwJ3qY). El archivo entregado quedó en 1080p y dura 479,493 segundos.
 
-El archivo Video_Avance_3.mp4 publicado en la revisión anterior es un antecedente. Los resultados del informe etiquetado avance3-r3 corresponden a la toma nueva y su telemetría.
+En **0:49** se escribe en la terminal el comando que carga el modelo guardado y calcula las métricas de validación. En **1:07** se ejecuta el lanzamiento de ROS 2. La misma toma registra la apertura de Gazebo y las tres rondas a velocidad nominal. La terminal muestra odometría, rangos, diagnósticos y rutas mientras el AGV completa los 15 acoples.
+
+Las [marcas de la grabación](../resultados/avance3/evidencias/cronologia_video.json) y la [verificación del video final](../resultados/avance3/evidencias/verificacion_video_final.json) acompañan al informe y al guion.
